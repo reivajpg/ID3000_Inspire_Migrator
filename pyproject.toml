@@ -21,5 +21,10 @@ dev = [
 [project.scripts]
 id3000-inspire-migrator = "main:main"
 
+[project.urls]
+Homepage = "https://github.com/reivajpg/ID3000_Inspire_Migrator"
+Repository = "https://github.com/reivajpg/ID3000_Inspire_Migrator"
+Issues = "https://github.com/reivajpg/ID3000_Inspire_Migrator/issues"
+
 [tool.setuptools.packages.find]
 include = ["migrator*"]

@@ -3,9 +3,15 @@ name: CI & Build Windows EXE
 on:
   push:
     branches: [ main ]
-    tags: [ "v*" ]
+    tags:
+      - "v*"
+      - "V*"
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   test-and-build:
@@ -14,7 +20,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.12 (estable para PyInstaller)
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,9 +39,10 @@ jobs:
           path: dist/ID3000_Inspire_Migrator.exe
 
       - name: Publish GitHub Release on tag
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/V')
         uses: softprops/action-gh-release@v2
         with:
+          generate_release_notes: true
           files: dist/ID3000_Inspire_Migrator.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
