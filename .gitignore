@@ -1,0 +1,46 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# === Entornos virtuales ===
+.venv/
+.venv-build/
+venv/
+env/
+
+# === Compilación PyInstaller / Nuitka ===
+build/
+dist/
+*.exe
+*.manifest
+
+# === CRÍTICO: Datos de obras y clientes (NUNCA subir al repositorio) ===
+*.mdb
+*.ldb
+*.accdb
+*.zip
+*.xls
+*.XLS
+*.xlsx
+*.pdf
+*.csv
+*.id3kmap.json
+*.log
+Informe_Migracion_*.html
+
+# === Sistema operativo / Editores ===
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.bak

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notifier-id3000-inspire-migrator"
+version = "1.1.0"
+description = "Herramienta intermedia de migración y actualización Notifier ID3000 (.mdb/.XLS) -> Notifier Inspire E10 / CLSS Configuration Tool (.zip OPAL)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["notifier", "honeywell", "inspire-e10", "id3000", "clss", "opal", "fire-alarm"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller>=6.10",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+id3000-inspire-migrator = "main:main"
+
+[tool.setuptools.packages.find]
+include = ["migrator*"]
